@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - BMS</title>
+  <link rel="stylesheet" href="/login/login.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="login-container">
+    <div class="form-card">
+      <h2>ABMS Login</h2>
+      <p class="subtitle">Access your account</p>
+
+      <form id="loginForm">
+        <div class="input-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="Enter your email" required />
+        </div>
+
+        <div class="input-group">
+          <label for="password">Password</label>
+          <div class="password-wrapper">
+            <input type="password" id="password" placeholder="Enter your password" required />
+            <span id="togglePassword" class="eye">👁️</span>
+          </div>
+        </div>
+
+        <button type="submit">Login</button>
+
+        <p class="links">
+          <a href="/signup">Sign Up</a> | 
+          <a href="#">Forgot Password?</a>
+        </p>
+
+        <p id="errorMsg" class="error"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="/login/login.js"></script>
+</body>
+</html>

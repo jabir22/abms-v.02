@@ -1,0 +1,18 @@
+</div>
+<!-- End of Main Content -->
+
+<% if (typeof scripts !=='undefined' && scripts.length> 0) { %>
+    <% scripts.forEach(function(script) { %>
+        <script src="<%= script %>"></script>
+        <% }); %>
+            <% } %>
+
+                <!-- JS Files -->
+                <script src="../JS/app.js"></script>
+                <script src="../js/logout.js"></script>
+                <script src="../dashboard/dashboard.js"></script>
+                <script src="/profile/profile.js"></script>
+                <script src="/js/admin/roles.js"></script>
+                </body>
+
+                </html>

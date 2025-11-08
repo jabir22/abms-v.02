@@ -1,0 +1,95 @@
+
+
+
+  <%- include('../partials/header') %>
+
+    <!-- =============== LAYOUT =============== -->
+
+
+      <%- include('../partials/sidebar') %>
+
+
+<main class="main-content">
+  <div class="roles-container">
+    <div class="roles-header">
+      <h1 class="roles-title"><i class="fas fa-user-shield"></i> রোল ম্যানেজমেন্ট</h1>
+      <button type="button" class="btn btn-primary" onclick="openRoleModal()">
+        <i class="fas fa-plus"></i> নতুন রোল
+      </button>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <table id="rolesTable" class="table">
+          <thead>
+            <tr>
+              <th>নাম</th>
+              <th>বিবরণ</th>
+              <th>তৈরির তারিখ</th>
+              <th>আপডেট তারিখ</th>
+              <th>অ্যাকশন</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Role Modal -->
+  <div id="roleModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">নতুন রোল</h3>
+        <span class="close" onclick="closeRoleModal()">&times;</span>
+      </div>
+      <div class="modal-body">
+        <form id="roleForm">
+          <input type="hidden" id="roleId">
+          <div class="form-group">
+            <label for="roleName">নাম *</label>
+            <input id="roleName" type="text" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="roleSlug">স্লাগ *</label>
+            <input id="roleSlug" type="text" class="form-control" required placeholder="উদাহরণ: admin">
+          </div>
+          <div class="form-group">
+            <label for="roleDescription">বিবরণ</label>
+            <textarea id="roleDescription" class="form-control" rows="2"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>পারমিশন</label>
+            <div id="permissionsGrid" class="permissions-grid"></div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" onclick="closeRoleModal()">বাতিল</button>
+        <button type="button" class="btn-primary" id="saveRole">সেভ করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="deleteModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>রোল ডিলিট</h3>
+        <button class="close-btn" onclick="closeDeleteModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p>আপনি কি নিশ্চিত যে এই রোলটি ডিলিট করতে চান?</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" onclick="closeDeleteModal()">না</button>
+        <button type="button" class="btn-danger">হ্যাঁ, ডিলিট করুন</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Scripts -->
+
+<%- include('../partials/footer') %>
